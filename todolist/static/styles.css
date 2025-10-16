@@ -1,0 +1,17 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+    color: #d2b4de;
+}
+
+.btn-primary {
+    background-color: #884ea0;
+    border: none;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}

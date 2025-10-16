@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">To-Do List</h2>
+<form method="POST" action="/add" class="d-flex mb-4 gap-2">
+    <input name="task" class="form-control" placeholder="Enter task..." required>
+    <input type="date" name="date" class="form-control" required>
+    <button class="btn btn-primary">Add</button>
+</form>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-light text-dark">
+        <tr>
+            <th>Task</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr class="{{ 'table-success' if task['status'] == 'Done' else 'table-warning' }}">
+            <td>{{ task['task'] }}</td>
+            <td>{{ task['date'] }}</td>
+            <td>{{ task['status'] }}</td>
+            <td><a href="/status/{{ task['id'] }}" class="btn btn-sm btn-info">Completed</a></td>
+            <td><a href="/delete/{{ task['id'] }}" class="btn btn-sm btn-danger">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
